@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สุขสันต์วันครบรอบ 8 เดือน 🩷</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #ffeef4;
+      --bg-bottom: #ffdce8;
+      --env-body: #fff9fb;
+      --env-flap: #ffe4ee;
+      --env-side: #ffecf3;
+      --env-bottom: #fff4f8;
+      --accent-pink: #ff6b9d;
+      --accent-pink-dark: #e85587;
+      --text-main: #4a353d;
+      --text-muted: #8b6b77;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Prompt', sans-serif;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 24px 16px;
+    }
+
+    /* Falling Hearts Layer */
+    #hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      overflow: hidden;
+    }
+
+    .falling-heart {
+      position: fixed;
+      top: -40px;
+      user-select: none;
+      pointer-events: none;
+      animation-name: fallDown;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+      will-change: transform, opacity;
+    }
+
+    @keyframes fallDown {
+      0% {
+        transform: translate3d(0, -10px, 0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.92;
+      }
+      85% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate3d(var(--drift, 30px), 108vh, 0) rotate(var(--rot, 240deg));
+        opacity: 0;
+      }
+    }
+
+    /* Stage 1: Closed Envelope */
+    #envelope-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 34px;
+      z-index: 10;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    #envelope-stage.opening {
+      opacity: 0;
+      transform: scale(0.94) translateY(-12px);
+      pointer-events: none;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 310px;
+      height: 205px;
+      perspective: 1000px;
+      filter: drop-shadow(0 18px 34px rgba(214, 118, 152, 0.22));
+      animation: floatEnvelope 3.8s ease-in-out infinite;
+    }
+
+    @keyframes floatEnvelope {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: var(--env-body);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 182, 208, 0.55);
+    }
+
+    /* Left & Right inner folds */
+    .envelope-sides {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .envelope-sides::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--env-side);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+    }
+
+    .envelope-sides::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--env-side);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+    }
+
+    /* Bottom pocket */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      z-index: 3;
+    }
+
+    .envelope-pocket::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--env-bottom);
+      clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+      border-top: 1px solid rgba(255, 175, 203, 0.35);
+    }
+
+    /* Top Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--env-flap);
+      border-radius: 14px;
+      clip-path: polygon(0 0, 100% 0, 50% 56%);
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+    }
+
+    #envelope-stage.opening .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Single Pink Heart Seal */
+    .heart-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      font-size: 38px;
+      line-height: 1;
+      filter: drop-shadow(0 4px 10px rgba(255, 107, 157, 0.32));
+      transition: transform 0.45s ease, opacity 0.45s ease;
+      user-select: none;
+    }
+
+    #envelope-stage.opening .heart-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.6);
+    }
+
+    .open-btn {
+      background: #ffffff;
+      color: var(--accent-pink-dark);
+      border: 1.5px solid rgba(255, 107, 157, 0.35);
+      padding: 13px 30px;
+      border-radius: 999px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(232, 85, 135, 0.16);
+      transition: all 0.3s ease;
+    }
+
+    .open-btn:hover {
+      background: var(--accent-pink);
+      color: #ffffff;
+      border-color: var(--accent-pink);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(232, 85, 135, 0.28);
+    }
+
+    .open-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Stage 2: Opened Letter + Surrounding Polaroids */
+    #letter-stage {
+      display: none;
+      width: 100%;
+      max-width: 1140px;
+      min-height: 88vh;
+      position: relative;
+      align-items: center;
+      justify-content: center;
+      z-index: 15;
+      opacity: 0;
+      transform: translateY(24px) scale(0.97);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 20px 0;
+    }
+
+    #letter-stage.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .paper-card {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 20px;
+      padding: 44px 40px 40px;
+      box-shadow:
+        0 24px 60px rgba(196, 104, 138, 0.16),
+        0 2px 10px rgba(255, 182, 208, 0.25);
+      border: 1px solid rgba(255, 214, 229, 0.8);
+    }
+
+    .paper-header {
+      font-family: 'Mali', cursive;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent-pink-dark);
+      margin-bottom: 20px;
+    }
+
+    .paper-body {
+      font-family: 'Mali', cursive;
+      font-size: 16.5px;
+      line-height: 1.9;
+      color: var(--text-main);
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .paper-sign {
+      font-family: 'Mali', cursive;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent-pink-dark);
+      margin-top: 24px;
+      text-align: right;
+    }
+
+    .paper-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 158, 192, 0.55), transparent);
+      margin: 26px 0 18px;
+    }
+
+    .paper-footer-note {
+      text-align: center;
+      font-family: 'Prompt', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+    }
+
+    /* Polaroid Decorations around the paper */
+    .polaroid {
+      position: absolute;
+      background: #ffffff;
+      padding: 9px 9px 26px 9px;
+      border-radius: 6px;
+      box-shadow: 0 14px 32px rgba(168, 86, 117, 0.18);
+      border: 1px solid rgba(255, 224, 235, 0.8);
+      pointer-events: none;
+      user-select: none;
+      z-index: 12;
+      transition: transform 0.6s ease;
+    }
+
+    .polaroid img {
+      display: block;
+      width: 148px;
+      height: 185px;
+      object-fit: cover;
+      border-radius: 3px;
+    }
+
+    /* Desktop scattered positions around central 560px paper */
+    .p1 { top: 4%; left: 4%; transform: rotate(-9deg); }
+    .p2 { top: 6%; right: 4%; transform: rotate(8deg); }
+    .p3 { bottom: 6%; left: 3%; transform: rotate(7deg); }
+    .p4 { bottom: 5%; right: 4%; transform: rotate(-8deg); }
+    .p5 { top: 44%; left: 1.5%; transform: translateY(-50%) rotate(-4deg); }
+
+    /* Responsive layout for smaller screens / mobile */
+    @media (max-width: 1024px) {
+      #letter-stage {
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      .polaroid-mobile-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+        width: 100%;
+        max-width: 560px;
+        z-index: 12;
+      }
+
+      .polaroid {
+        position: static;
+        transform: none;
+        padding: 7px 7px 20px 7px;
+      }
+
+      .polaroid img {
+        width: 105px;
+        height: 132px;
+      }
+
+      .p1 { transform: rotate(-5deg); }
+      .p2 { transform: rotate(4deg); }
+      .p3 { transform: rotate(-3deg); }
+      .p4 { transform: rotate(5deg); }
+      .p5 { transform: rotate(-4deg); }
+    }
+
+    @media (max-width: 520px) {
+      .paper-card {
+        padding: 32px 24px 28px;
+      }
+      .paper-body {
+        font-size: 15.5px;
+        line-height: 1.85;
+      }
+      .polaroid img {
+        width: 92px;
+        height: 116px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Falling Hearts Layer -->
+  <div id="hearts-container" aria-hidden="true"></div>
+
+  <!-- Background Music (Hook Loop) -->
+  <video id="bg-music" src="lv_0_20261214125047.mp4" loop playsinline preload="auto" style="display:none;"></video>
+
+  <!-- Stage 1: Minimal Closed Envelope -->
+  <main id="envelope-stage">
+    <div class="envelope-wrapper" aria-label="ซองจดหมายวันครบรอบ">
+      <div class="envelope-back"></div>
+      <div class="envelope-sides"></div>
+      <div class="envelope-pocket"></div>
+      <div class="envelope-flap"></div>
+      <div class="heart-seal">🩷</div>
+    </div>
+
+    <button id="open-btn" class="open-btn" type="button">
+      กดเพื่อเปิดอ่านซองจดหมาย
+    </button>
+  </main>
+
+  <!-- Stage 2: Opened Letter + Scattered Polaroids -->
+  <section id="letter-stage" aria-label="จดหมายวันครบรอบ">
+    <div class="paper-card">
+      <div class="paper-header">ถึง เตย, ดวงฤทัย</div>
+
+      <div class="paper-body">สุขสันต์วันครบรอบนะครับเตยย 8 เดือนแล้วนะที่เราคบกันมา ตั้งแต่วันแรกที่ได้คบกับเตย เค้ายังภูมิใจในตัวเองอยู่เลยนะะ ที่เค้าโชคดีขนาดนี้ถึงมีแฟนเป็นเตยได้ เค้าก็มั่ยรู้ว่านอกจากเรื่องนี้ที่เค้าได้เทอเป็นแฟนจะมีเรื่องไหนอีกที่เค้าโชคที่เท่านี้ เค้ายังหลงเสียงเทอ ใจฟูทุกรอบที่ได้ยิน เค้ายังหลงความสวยของเทออยู่ทุกวันน และเค้าก็ยังคิดถึงเทออยู่ตลอดทุกวันเลยนะะ เค้าจะเป็นแบบนี้ แบบที่โชเป็นไปตลอดเลยย จนครบรอบ 8 เดือนแล้วว เทอก็คงจะเชื่อเค้าได้ในระดับนึงแล้วแหละะ เค้ามั่ยเคยเบื่อเทอเลยย ตื่นเต้นทุกครั้งที่ได้โทร ที่ได้คุย เค้ายังรักเทอมากกกก อาจจะมากกว่าวันแรกที่คบกันเย้อออออเลยแหละะะ เทออย่าเพิ่งเบื่อเค้าเลยนะ เค้าเก็บมาคิดทุกครั้งเลยนาา ว่าที่เทอพูดมาว่าเบื่อ เบื่อเค้าจริงรึเปล่าา อย่าพูดอีกก! รู้ว่าห้ามมั่ยได้หรอกก🤓 อยู่กับเค้าจนข้ามปีไปด้วยกันเลยยนะ เค้าตั้งใจให้ความสัมพันธ์ของเค้ากับเตยเป็นไปได้ดีที่สุด ตั้งใจมากๆ เลย เค้าอยากอยู่กับเทอไปทุกๆ ปีเลยย จนกว่าสักปีเราจะได้ดูพลุด้วยกันข้ามปีนะะ เค้ารักเตยมากกๆ เลยยยนาาาา🩷</div>
+
+      <div class="paper-sign">จาก ไอ้โช, ถิรวิทย์</div>
+
+      <div class="paper-divider"></div>
+      <div class="paper-footer-note">--คุณถามผมอีกทีหลังจากนี้--</div>
+    </div>
+
+    <!-- Surrounding Polaroid Photos (All .jpg) -->
+    <div class="polaroid-mobile-grid" aria-hidden="true">
+      <div class="polaroid p1"><img src="1184.jpg" alt="" /></div>
+      <div class="polaroid p2"><img src="2725.jpg" alt="" /></div>
+      <div class="polaroid p3"><img src="1178.jpg" alt="" /></div>
+      <div class="polaroid p4"><img src="3325.jpg" alt="" /></div>
+      <div class="polaroid p5"><img src="2415.jpg" alt="" /></div>
+    </div>
+  </section>
+
+  <script>
+    const openBtn = document.getElementById('open-btn');
+    const envelopeStage = document.getElementById('envelope-stage');
+    const letterStage = document.getElementById('letter-stage');
+    const heartsContainer = document.getElementById('hearts-container');
+    const bgMusic = document.getElementById('bg-music');
+
+    let heartInterval = null;
+
+    function createFallingHeart() {
+      const heart = document.createElement('span');
+      heart.className = 'falling-heart';
+
+      // Alternate pink and white hearts
+      const isPink = Math.random() > 0.45;
+      heart.textContent = isPink ? '🩷' : '🤍';
+
+      const startLeft = Math.random() * 100;
+      const size = 14 + Math.random() * 16; // 14px - 30px
+      const duration = 4.5 + Math.random() * 4; // 4.5s - 8.5s
+      const drift = (Math.random() - 0.5) * 90;
+      const rot = (Math.random() - 0.5) * 360;
+
+      heart.style.left = startLeft + 'vw';
+      heart.style.fontSize = size + 'px';
+      heart.style.animationDuration = duration + 's';
+      heart.style.setProperty('--drift', drift + 'px');
+      heart.style.setProperty('--rot', rot + 'deg');
+
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, duration * 1000 + 200);
+    }
+
+    function startHeartsRain() {
+      // Initial gentle burst
+      for (let i = 0; i < 14; i++) {
+        setTimeout(createFallingHeart, i * 140);
+      }
+      // Continuous falling hearts
+      heartInterval = setInterval(createFallingHeart, 360);
+    }
+
+    openBtn.addEventListener('click', () => {
+      // Hide button immediately
+      openBtn.style.opacity = '0';
+      openBtn.style.pointerEvents = 'none';
+
+      // Play hook music on loop
+      if (bgMusic) {
+        bgMusic.volume = 0.85;
+        bgMusic.play().catch(() => {});
+      }
+
+      // Trigger envelope flap opening
+      envelopeStage.classList.add('opening');
+
+      // Start falling pink & white hearts
+      startHeartsRain();
+
+      // Transition to the letter paper & surrounding photos
+      setTimeout(() => {
+        envelopeStage.style.display = 'none';
+        letterStage.style.display = 'flex';
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            letterStage.classList.add('visible');
+          });
+        });
+      }, 620);
+    });
+  </script>
+</body>
+</html>
