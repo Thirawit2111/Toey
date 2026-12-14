@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ถึง เตย, ดวงฤทัย — Happy 8 Months Anniversary</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Prompt & Sarabun สำหรับภาษาไทยที่ละมุน อ่านง่าย และเรียบหรู -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Sarabun:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-pink-light: #FDF2F5;
+      --bg-pink-soft: #F9E0E8;
+      --paper-cream: #FFFDFB;
+      --envelope-front: #FFFDFB;
+      --envelope-inner: #F6E6EC;
+      --envelope-flap: #FBF4F6;
+      --text-main: #4A3B40;
+      --text-muted: #8C737B;
+      --accent-rose: #E58CA6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(circle at 50% 45%, var(--bg-pink-light) 0%, var(--bg-pink-soft) 100%);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* พื้นที่สำหรับหัวใจที่ตกลงมา */
+    #hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .falling-heart {
+      position: absolute;
+      top: -40px;
+      user-select: none;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: fallDown linear forwards;
+    }
+
+    @keyframes fallDown {
+      0% {
+        transform: translateY(-20px) translateX(0px) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      12% {
+        opacity: var(--max-opacity, 0.85);
+      }
+      50% {
+        transform: translateY(50vh) translateX(var(--sway, 18px)) rotate(180deg) scale(1);
+      }
+      88% {
+        opacity: var(--max-opacity, 0.85);
+      }
+      100% {
+        transform: translateY(108vh) translateX(calc(var(--sway, 18px) * -0.8)) rotate(360deg) scale(0.9);
+        opacity: 0;
+      }
+    }
+
+    /* ส่วนซองจดหมายเริ่มต้น */
+    #envelope-stage {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #envelope-stage.fade-out {
+      opacity: 0;
+      transform: translateY(28px) scale(0.95);
+      pointer-events: none;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(86vw, 340px);
+      height: min(56vw, 220px);
+      perspective: 1100px;
+      filter: drop-shadow(0 20px 38px rgba(173, 114, 134, 0.16));
+      animation: gentleFloat 4.2s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--envelope-inner);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    /* แผ่นกระดาษเล็กๆ ที่แง้มโผล่ตอนเปิดซอง */
+    .envelope-peek-paper {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 8%;
+      height: 82%;
+      background: var(--paper-cream);
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      transform: translateY(12px);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+      z-index: 1;
+    }
+
+    .envelope-wrapper.is-open .envelope-peek-paper {
+      transform: translateY(-42px);
+    }
+
+    /* รอยพับซองด้านข้างและด้านล่าง */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #FFFDFB 49.5%, rgba(232, 204, 214, 0.45) 50%, transparent 50.5%);
+      clip-path: polygon(0 0, 52% 54%, 0 100%);
+    }
+
+    .envelope-pocket::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #FFFDFB 49.5%, rgba(232, 204, 214, 0.45) 50%, transparent 50.5%);
+      clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+    }
+
+    .envelope-bottom {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: linear-gradient(to top, #FFFDFB 75%, #FAF1F4 100%);
+      clip-path: polygon(0 100%, 50% 47%, 100% 100%);
+      box-shadow: inset 0 2px 6px rgba(215, 175, 189, 0.25);
+      pointer-events: none;
+    }
+
+    /* ฝาปิดซองจดหมาย */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #FFFDFB 0%, #F9EDF1 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      box-shadow: 0 4px 12px rgba(185, 130, 148, 0.12);
+    }
+
+    .envelope-wrapper.is-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+
+    /* สติกเกอร์หัวใจสีชมพูแปะกลางซอง 1 ดวง */
+    .heart-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      font-size: 2rem;
+      line-height: 1;
+      filter: drop-shadow(0 4px 8px rgba(229, 140, 166, 0.35));
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      user-select: none;
+    }
+
+    .envelope-wrapper.is-open .heart-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.7);
+    }
+
+    /* ปุ่มเปิดซองจดหมาย */
+    .open-btn {
+      margin-top: 2rem;
+      padding: 0.85rem 1.85rem;
+      background: rgba(255, 253, 251, 0.92);
+      color: #6B4E57;
+      font-size: 0.95rem;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      border-radius: 9999px;
+      border: 1px solid rgba(235, 186, 201, 0.65);
+      box-shadow: 0 8px 24px rgba(196, 137, 156, 0.16);
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .open-btn:hover {
+      background: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(196, 137, 156, 0.24);
+      color: #4A3B40;
+    }
+
+    .open-btn:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    .open-btn.hidden-btn {
+      opacity: 0;
+      transform: translateY(10px) scale(0.95);
+      pointer-events: none;
+    }
+
+    /* พื้นที่แสดงหน้ากระดาษจดหมายและรูปตกแต่งรอบๆ */
+    #letter-stage {
+      display: none;
+      position: relative;
+      z-index: 15;
+      width: 100%;
+      max-width: 1120px;
+      min-height: 100dvh;
+      padding: 2.5rem 1.25rem 3.5rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #letter-stage.is-visible {
+      display: flex;
+    }
+
+    .letter-composition {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* แผ่นกระดาษจดหมายตรงกลาง */
+    .letter-paper {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      max-width: 540px;
+      background: var(--paper-cream);
+      border-radius: 22px;
+      padding: 2.4rem 2rem;
+      box-shadow:
+        0 24px 60px rgba(168, 112, 130, 0.14),
+        0 4px 16px rgba(168, 112, 130, 0.06),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.95);
+      opacity: 0;
+      transform: translateY(36px) scale(0.97);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 640px) {
+      .letter-paper {
+        padding: 3.1rem 2.9rem;
+      }
+    }
+
+    #letter-stage.animate-in .letter-paper {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* เส้นประดับบางๆ สไตล์เครื่องเขียนเรียบหรู */
+    .paper-divider {
+      height: 1px;
+      width: 48px;
+      background: linear-gradient(90deg, rgba(229, 140, 166, 0.5), rgba(229, 140, 166, 0.1));
+      margin: 1rem 0 1.4rem;
+    }
+
+    .letter-header {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #4A3B40;
+      letter-spacing: 0.01em;
+    }
+
+    .letter-body {
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      font-size: 0.97rem;
+      font-weight: 300;
+      line-height: 1.95;
+      color: #544348;
+      word-break: break-word;
+    }
+
+    @media (min-width: 640px) {
+      .letter-body {
+        font-size: 1.02rem;
+        line-height: 2.02;
+      }
+    }
+
+    .letter-signoff {
+      margin-top: 1.85rem;
+      text-align: right;
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: #4A3B40;
+    }
+
+    /* กรอบรูปตกแต่งแบบโพลารอยด์ (แปะรอบๆ เฉยๆ ไม่ต้องกดดูได้) */
+    .polaroid-card {
+      background: #FFFFFF;
+      padding: 8px 8px 22px 8px;
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(164, 108, 126, 0.16), 0 2px 6px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      pointer-events: none;
+      user-select: none;
+      opacity: 0;
+      transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .polaroid-img-box {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 7px;
+      overflow: hidden;
+      background: #FAF0F3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .polaroid-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* การจัดวางรูปบนหน้าจอ Desktop (กระจายรอบซ้าย-ขวาของกระดาษ ไม่บังข้อความ) */
+    @media (min-width: 960px) {
+      .polaroid-card {
+        position: absolute;
+        width: 158px;
+        z-index: 18;
+      }
+
+      .photo-1 {
+        top: 4%;
+        left: 3%;
+        transform: rotate(-7deg) scale(0.92);
+        transition-delay: 0.2s;
+      }
+      .photo-2 {
+        top: 42%;
+        left: 1%;
+        transform: rotate(5deg) scale(0.92);
+        transition-delay: 0.32s;
+      }
+      .photo-3 {
+        bottom: 2%;
+        left: 6%;
+        transform: rotate(-4deg) scale(0.92);
+        transition-delay: 0.44s;
+      }
+      .photo-4 {
+        top: 8%;
+        right: 3%;
+        transform: rotate(6deg) scale(0.92);
+        transition-delay: 0.26s;
+      }
+      .photo-5 {
+        bottom: 10%;
+        right: 4%;
+        transform: rotate(-6deg) scale(0.92);
+        transition-delay: 0.38s;
+      }
+
+      #letter-stage.animate-in .photo-1 { opacity: 1; transform: rotate(-7deg) scale(1); }
+      #letter-stage.animate-in .photo-2 { opacity: 1; transform: rotate(5deg) scale(1); }
+      #letter-stage.animate-in .photo-3 { opacity: 1; transform: rotate(-4deg) scale(1); }
+      #letter-stage.animate-in .photo-4 { opacity: 1; transform: rotate(6deg) scale(1); }
+      #letter-stage.animate-in .photo-5 { opacity: 1; transform: rotate(-6deg) scale(1); }
+    }
+
+    /* การจัดวางรูปบนหน้าจอมือถือ / แท็บเล็ต (กระจายรอบบน-ล่างอย่างเป็นระเบียบ ไม่บังกระดาษ) */
+    @media (max-width: 959px) {
+      .mobile-photos-top,
+      .mobile-photos-bottom {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        max-width: 500px;
+      }
+
+      .mobile-photos-top {
+        margin-bottom: 1.25rem;
+      }
+
+      .mobile-photos-bottom {
+        margin-top: 1.35rem;
+      }
+
+      .polaroid-card {
+        width: 102px;
+        padding: 6px 6px 16px 6px;
+      }
+
+      @media (min-width: 480px) {
+        .polaroid-card {
+          width: 128px;
+        }
+      }
+
+      .photo-1 { transform: rotate(-6deg) translateY(8px); transition-delay: 0.2s; }
+      .photo-2 { transform: rotate(5deg) translateY(8px); transition-delay: 0.28s; }
+      .photo-3 { transform: rotate(-4deg) translateY(8px); transition-delay: 0.34s; }
+      .photo-4 { transform: rotate(6deg) translateY(8px); transition-delay: 0.4s; }
+      .photo-5 { transform: rotate(-5deg) translateY(8px); transition-delay: 0.46s; }
+
+      #letter-stage.animate-in .photo-1 { opacity: 1; transform: rotate(-6deg) translateY(0); }
+      #letter-stage.animate-in .photo-2 { opacity: 1; transform: rotate(5deg) translateY(0); }
+      #letter-stage.animate-in .photo-3 { opacity: 1; transform: rotate(-4deg) translateY(0); }
+      #letter-stage.animate-in .photo-4 { opacity: 1; transform: rotate(6deg) translateY(0); }
+      #letter-stage.animate-in .photo-5 { opacity: 1; transform: rotate(-5deg) translateY(0); }
+    }
+
+    /* ปุ่มควบคุมเสียงขนาดเล็กมุมขวาล่าง */
+    #audio-control {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 40;
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      background: rgba(255, 253, 251, 0.85);
+      border: 1px solid rgba(235, 186, 201, 0.55);
+      box-shadow: 0 4px 14px rgba(185, 130, 148, 0.15);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: #8C6470;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    #audio-control.visible {
+      display: flex;
+    }
+
+    #audio-control:hover {
+      background: #FFFFFF;
+      transform: scale(1.06);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ไฟล์เสียง/วิดีโอเพลงที่ตัดท่อนฮุคมา (เล่นวนซ้ำอัตโนมัติเมื่อเปิดจดหมาย) -->
+  <video id="bg-music" src="lv_0_20261214125047.mp4" loop playsinline preload="auto" style="display:none;"></video>
+
+  <!-- พื้นที่หัวใจสีขาวและสีชมพูโปรยปราย -->
+  <div id="hearts-container" aria-hidden="true"></div>
+
+  <!-- ปุ่มเปิด/ปิดเสียงมุมขวาล่าง (แสดงหลังจากเปิดซองจดหมาย) -->
+  <button id="audio-control" type="button" aria-label="เปิดหรือปิดเสียงเพลง" title="เปิด/ปิดเสียงเพลง">
+    <svg id="icon-sound-on" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+    <svg id="icon-sound-off" class="hidden" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
+
+  <!-- หน้าจอเริ่มต้น: ซองจดหมายสีครีมขาว + หัวใจสีชมพู 1 ดวง + ปุ่มกดเปิด -->
+  <main id="envelope-stage">
+    <div id="envelope" class="envelope-wrapper" aria-hidden="true">
+      <div class="envelope-body">
+        <div class="envelope-peek-paper"></div>
+        <div class="envelope-pocket"></div>
+        <div class="envelope-bottom"></div>
+      </div>
+      <div class="envelope-flap"></div>
+      <div class="heart-seal">🩷</div>
+    </div>
+
+    <button id="open-letter-btn" type="button" class="open-btn">
+      กดเพื่อเปิดอ่านซองจดหมาย
+    </button>
+  </main>
+
+  <!-- หน้าจอหลังเปิดจดหมาย: กระดาษจดหมายตรงกลาง + รูปทั้ง 5 แปะรอบๆ -->
+  <section id="letter-stage" aria-label="จดหมายวันครบรอบ">
+    <div class="letter-composition" id="composition-root">
+      
+      <!-- รูปชุดบน (สำหรับหน้าจอมือถือ/แท็บเล็ต และถูกจัดวางรอบๆ บนหน้าจอใหญ่) -->
+      <div class="mobile-photos-top" id="photos-top-group">
+        <div class="polaroid-card photo-1">
+          <div class="polaroid-img-box">
+            <img src="1184.jpg" alt="ความทรงจำของเรา 1" onerror="handleImgFallback(this, '🩷')" />
+          </div>
+        </div>
+        <div class="polaroid-card photo-4">
+          <div class="polaroid-img-box">
+            <img src="3325.jpg" alt="ความทรงจำของเรา 2" onerror="handleImgFallback(this, '🤍')" />
+          </div>
+        </div>
+      </div>
+
+      <!-- แผ่นกระดาษจดหมายตรงกลาง -->
+      <article class="letter-paper">
+        <header>
+          <h1 class="letter-header">ถึง เตย, ดวงฤทัย</h1>
+          <div class="paper-divider"></div>
+        </header>
+
+        <div class="letter-body">
+          <p>
+            สุขสันต์วันครบรอบนะครับเตยย 8 เดือนแล้วนะที่เราคบกันมา ตั้งแต่วันแรกที่ได้คบกับเตย เค้ายังภูมิใจในตัวเองอยู่เลยนะะ ที่เค้าโชคดีขนาดนี้ถึงมีแฟนเป็นเตยได้ เค้าก็มั่ยรู้ว่านอกจากเรื่องนี้ที่เค้าได้เทอเป็นแฟนจะมีเรื่องไหนอีกที่เค้าโชคที่เท่านี้ เค้ายังหลงเสียงเทอ ใจฟูทุกรอบที่ได้ยิน เค้ายังหลงความสวยของเทออยู่ทุกวันน และเค้าก็ยังคิดถึงเทออยู่ตลอดทุกวันเลยนะะ เค้าจะเป็นแบบนี้ แบบที่โชเป็นไปตลอดเลยย จนครบรอบ 8 เดือนแล้วว เทอก็คงจะเชื่อเค้าได้ในระดับนึงแล้วแหละะ เค้ามั่ยเคยเบื่อเทอเลยย ตื่นเต้นทุกครั้งที่ได้โทร ที่ได้คุย เค้ายังรักเทอมากกกก อาจจะมากกว่าวันแรกที่คบกันเย้อออออเลยแหละะะ เทออย่าเพิ่งเบื่อเค้าเลยนะ เค้าเก็บมาคิดทุกครั้งเลยนาา ว่าที่เทอพูดมาว่าเบื่อ เบื่อเค้าจริงรึเปล่าา อย่าพูดอีกก! รู้ว่าห้ามมั่ยได้หรอกก🤓 อยู่กับเค้าจนข้ามปีไปด้วยกันเลยยนะ เค้าตั้งใจให้ความสัมพันธ์ของเค้ากับเตยเป็นไปได้ดีที่สุด ตั้งใจมากๆ เลย เค้าอยากอยู่กับเทอไปทุกๆ ปีเลยย จนกว่าสักปีเราจะได้ดูพลุด้วยกันข้ามปีนะะ เค้ารักเตยมากกๆ เลยยยนาาาา🩷
+          </p>
+        </div>
+
+        <footer class="letter-signoff">
+          จาก ไอ้โช, ถิรวิทย์
+        </footer>
+      </article>
+
+      <!-- รูปชุดล่าง (สำหรับหน้าจอมือถือ/แท็บเล็ต และถูกจัดวางรอบๆ บนหน้าจอใหญ่) -->
+      <div class="mobile-photos-bottom" id="photos-bottom-group">
+        <div class="polaroid-card photo-2">
+          <div class="polaroid-img-box">
+            <img src="2725.webp" alt="ความทรงจำของเรา 3" onerror="handleImgFallback(this, '🩷')" />
+          </div>
+        </div>
+        <div class="polaroid-card photo-3">
+          <div class="polaroid-img-box">
+            <img src="1178.webp" alt="ความทรงจำของเรา 4" onerror="handleImgFallback(this, '🤍')" />
+          </div>
+        </div>
+        <div class="polaroid-card photo-5">
+          <div class="polaroid-img-box">
+            <img src="2415.jpg" alt="ความทรงจำของเรา 5" onerror="handleImgFallback(this, '🩷')" />
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    // ฟังก์ชันสำรองกรณีเปิดดูในโหมดพรีวิวที่ยังไม่มีไฟล์รูปในโฟลเดอร์เดียวกัน
+    function handleImgFallback(imgEl, iconChar) {
+      const parent = imgEl.parentElement;
+      if (!parent) return;
+      parent.innerHTML = `<span style="font-size: 1.65rem; opacity: 0.7;">${iconChar}</span>`;
+    }
+
+    (function () {
+      const openBtn = document.getElementById('open-letter-btn');
+      const envelope = document.getElementById('envelope');
+      const envelopeStage = document.getElementById('envelope-stage');
+      const letterStage = document.getElementById('letter-stage');
+      const heartsContainer = document.getElementById('hearts-container');
+      const bgMusic = document.getElementById('bg-music');
+      const audioControl = document.getElementById('audio-control');
+      const iconSoundOn = document.getElementById('icon-sound-on');
+      const iconSoundOff = document.getElementById('icon-sound-off');
+
+      let isOpened = false;
+      let heartInterval = null;
+      let isMuted = false;
+
+      // สร้างเสียงกล่องดนตรีสำรองเบาๆ เผื่อเปิดพรีวิวในเบราว์เซอร์ที่ยังไม่ได้แนบไฟล์ lv_0_20261214125047.mp4
+      let fallbackAudioCtx = null;
+      let fallbackTimer = null;
+
+      function startFallbackMusicBox() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          fallbackAudioCtx = new AudioCtx();
+
+          // ทำนองอบอุ่นช้าๆ (C Major / F Major)
+          const notes = [
+            523.25, 659.25, 783.99, 659.25,
+            587.33, 698.46, 880.00, 698.46,
+            523.25, 659.25, 783.99, 987.77,
+            1046.50, 783.99, 659.25, 523.25
+          ];
+          let step = 0;
+
+          function playNote() {
+            if (!fallbackAudioCtx || isMuted) return;
+            const now = fallbackAudioCtx.currentTime;
+            const osc = fallbackAudioCtx.createOscillator();
+            const gain = fallbackAudioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(notes[step % notes.length], now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.045, now + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+
+            osc.connect(gain);
+            gain.connect(fallbackAudioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 1.15);
+            step++;
+          }
+
+          playNote();
+          fallbackTimer = setInterval(playNote, 680);
+        } catch (err) {
+          // ข้ามอย่างเงียบเชียบหากเบราว์เซอร์ไม่รองรับ
+        }
+      }
+
+      // ฟังก์ชันเริ่มเล่นเพลงหลักแบบวนซ้ำ (Loop)
+      function startMusic() {
+        audioControl.classList.add('visible');
+        bgMusic.loop = true;
+        bgMusic.volume = 0.85;
+
+        const playPromise = bgMusic.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            // หากไฟล์ lv_0_20261214125047.mp4 ยังไม่ถูกวางในโฟลเดอร์เดียวกับไฟล์เว็บ ให้เล่นเสียงกล่องดนตรีสำรองแทน
+            startFallbackMusicBox();
+          });
+        }
+      }
+
+      // ปุ่มเปิด/ปิดเสียงมุมขวาล่าง
+      audioControl.addEventListener('click', () => {
+        isMuted = !isMuted;
+        bgMusic.muted = isMuted;
+
+        if (isMuted) {
+          iconSoundOn.classList.add('hidden');
+          iconSoundOff.classList.remove('hidden');
+        } else {
+          iconSoundOn.classList.remove('hidden');
+          iconSoundOff.classList.add('hidden');
+          if (bgMusic.paused && bgMusic.readyState >= 2) {
+            bgMusic.play().catch(() => {});
+          }
+        }
+      });
+
+      // ฟังก์ชันสร้างหัวใจสีขาวและสีชมพูตกลงมาเรื่อยๆ
+      function spawnHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'falling-heart';
+
+        // สลับระหว่างหัวใจสีขาวและสีชมพูแบบคละกัน
+        const isWhite = Math.random() > 0.5;
+        const color = isWhite ? '#FFFFFF' : '#F497B6';
+        const size = Math.floor(Math.random() * 14) + 12; // 12px - 26px
+        const leftPos = Math.random() * 98; // 0% - 98%
+        const duration = (Math.random() * 4.5 + 5.5).toFixed(2); // 5.5s - 10s
+        const sway = (Math.random() * 44 - 22).toFixed(0) + 'px';
+        const maxOpacity = isWhite ? (Math.random() * 0.25 + 0.65).toFixed(2) : (Math.random() * 0.25 + 0.6).toFixed(2);
+
+        heart.style.left = leftPos + 'vw';
+        heart.style.animationDuration = duration + 's';
+        heart.style.setProperty('--sway', sway);
+        heart.style.setProperty('--max-opacity', maxOpacity);
+
+        // ใช้ SVG รูปหัวใจที่คมชัดและดูละมุน
+        heart.innerHTML = `
+          <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}" style="filter: drop-shadow(0 2px 5px rgba(212, 130, 156, 0.2));">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        `;
+
+        heartsContainer.appendChild(heart);
+
+        // ลบออกจาก DOM เมื่อตกลงสุดจอแล้วเพื่อความลื่นไหล
+        setTimeout(() => {
+          if (heart.parentNode) {
+            heart.parentNode.removeChild(heart);
+          }
+        }, parseFloat(duration) * 1000 + 200);
+      }
+
+      function startFallingHearts() {
+        // โปรยชุดแรกทันที 14 ดวงแบบไล่จังหวะให้เห็นความโรแมนติกทันทีที่เปิด
+        for (let i = 0; i < 14; i++) {
+          setTimeout(spawnHeart, i * 180);
+        }
+        // จากนั้นโปรยตกลงมาเรื่อยๆ อย่างต่อเนื่อง
+        heartInterval = setInterval(spawnHeart, 420);
+      }
+
+      // เมื่อกดปุ่ม "กดเพื่อเปิดอ่านซองจดหมาย"
+      openBtn.addEventListener('click', () => {
+        if (isOpened) return;
+        isOpened = true;
+
+        // 1. ซ่อนปุ่มทันทีแบบนุ่มนวล
+        openBtn.classList.add('hidden-btn');
+
+        // 2. เปิดฝาซองจดหมายขึ้น
+        envelope.classList.add('is-open');
+
+        // 3. เริ่มเล่นเพลงวนซ้ำและโปรยหัวใจสีขาว-ชมพู
+        startMusic();
+        startFallingHearts();
+
+        // 4. ค่อยๆ เฟดซองจดหมายออก แล้วแสดงแผ่นกระดาษจดหมายพร้อมรูปตกแต่งรอบๆ
+        setTimeout(() => {
+          envelopeStage.classList.add('fade-out');
+        }, 620);
+
+        setTimeout(() => {
+          envelopeStage.style.display = 'none';
+          letterStage.classList.add('is-visible');
+
+          // กระตุ้น transition ให้กระดาษและรูปภาพค่อยๆ ลอยขึ้นมาอย่างละมุน
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              letterStage.classList.add('animate-in');
+            });
+          });
+        }, 1250);
+      });
+    })();
+  </script>
+</body>
+</html>
